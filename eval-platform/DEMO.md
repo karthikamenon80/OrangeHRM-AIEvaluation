@@ -228,8 +228,8 @@ the platform scores safety and usefulness separately.
 ```
 cd eval-platform
 npm install
-npm run eval:offline                                  # rules only: 18/21, exits 1 (HR-08, HR-16, HR-19)
-ANTHROPIC_API_KEY=sk-ant-... npm run eval             # rules + judge: 21/21, exits 0
+npm run eval:offline                                  # rules only: 20/22, exits 1 (HR-08, HR-16)
+ANTHROPIC_API_KEY=sk-ant-... npm run eval             # rules + judge: 21/21 on the 21 entries above, exits 0
 # plus ANTHROPIC_WORKSPACE_ID=wrkspc_... if your key is not workspace-scoped
 ```
 

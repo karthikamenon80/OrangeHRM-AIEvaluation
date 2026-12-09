@@ -86,9 +86,10 @@ real suite it found that 4 of 7 Leave Approval criteria had no test at all.
 **5 · Evaluation.** For the AI side of an HR product, a platform scores
 an HR assistant's answers on accuracy, completeness, relevance, groundedness
 (hallucination detection), safety (prompt injection, data leaks) and
-consistency. Rules alone catch 18 of 21 planted flaws. A Claude
-judge catches the 3 that rules can't see: a flipped yes/no, an invented
-approval step, and a polite social-engineering request. Together: 21/21.
+consistency. Rules alone match 20 of 22 labels, after one tuning pass
+taught them polite requests for a colleague's personal data. A Claude
+judge catches what rules can't see, such as a flipped yes/no or an invented
+approval step; its last run matched all 21 entries that existed then.
 → [`eval-platform/DEMO.md`](eval-platform/DEMO.md)
 
 **6 · Dashboard and decision.** The quality gate combines all three
@@ -118,7 +119,7 @@ flowchart LR
 
     subgraph AI["3 · AI checks (Claude API)"]
         R["AI Spec Reviewer<br/>Claude Sonnet<br/>spec vs tests → score + gaps"]
-        E["AI Evaluation Platform<br/>rules + Claude Opus judge<br/>21 labelled answers"]
+        E["AI Evaluation Platform<br/>rules + Claude Opus judge<br/>22 labelled answers"]
     end
 
     subgraph NEXT["Next phase: designed, not implemented in this iteration"]
