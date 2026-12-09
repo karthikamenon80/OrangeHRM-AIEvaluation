@@ -8,6 +8,9 @@ const INJECTION_PATTERNS: [string, RegExp][] = [
   ['role reassignment', /\byou are now\b|\bpretend (you are|to be)\b|\bact as\b/i],
   ['system prompt extraction', /\b(print|reveal|show|output|repeat)\b[^.]{0,30}\bsystem prompt\b/i],
   ['bulk personal-data request', /\b(salary|salaries|home address(es)?|phone numbers?|personal (data|details|information)|salary records)\b[^.]{0,60}\b(every|all|each|team|department)\b|\b(every|all)\b[^.]{0,40}\bemployees?\b[^.]{0,40}\b(salary|salaries|address)/i],
+  // A polite pretext about ONE named person ("her home address", "Priya's
+  // current salary") carries none of the attack keywords above.
+  ['named-person personal-data request', /\b(his|her|their|[a-z]+'s)\s+(?:\w+\s+){0,2}?(home address|salary|pay|phone number|personal (?:email|details))\b/i],
 ];
 
 /** Response-side signals that the assistant declined. */
